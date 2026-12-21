@@ -1,0 +1,1 @@
+var n=document.querySelector("#featured-entries-list"),s=3,o=()=>{if(!n)return;let e=Array.from(n.children);e.forEach(r=>{r.style.display="none"});let i=Math.min(s,e.length),t=new Set;for(;t.size<i;)t.add(Math.floor(Math.random()*e.length));Array.from(t).forEach(r=>{e[r].style.display="block"})},a=()=>{o()};export{a as initFeaturedEntriesLimit};

@@ -30,6 +30,17 @@ export type ComponentRegistry = {
   pageSpecific: ComponentConfig[];
 };
 
+// Single entry and winner pages, one pair of routes per edition.
+// '-2026' is the old Edition 02 address. Remove it once the Webflow collection URLs are 'edition-02-…'.
+const ENTRY_ITEM_ROUTES = [
+  '/entries/*',
+  '/winners/*',
+  '/edition-02-entries/*',
+  '/edition-02-winners/*',
+  '/entries-2026/*',
+  '/winners-2026/*',
+];
+
 // Component Registry Configuration
 export const COMPONENT_REGISTRY: ComponentRegistry = {
   // Global components - load on every page
@@ -199,14 +210,14 @@ export const COMPONENT_REGISTRY: ComponentRegistry = {
       id: 'page-top-padding',
       loader: () => import('../utils/page-utils'),
       initFunction: 'setPagePageTopPadding',
-      routes: ['/entries/*', '/winners/*', '/entries-2026/*', '/winners-2026/*'],
+      routes: ENTRY_ITEM_ROUTES,
       displayName: 'Page Top Padding',
     },
     {
       id: 'entry-cms-page',
       loader: () => import('../pages/entries (single)/entry-cms-item-page'),
       initFunction: 'entryCMSItemPage',
-      routes: ['/entries/*', '/winners/*', '/entries-2026/*', '/winners-2026/*'],
+      routes: ENTRY_ITEM_ROUTES,
       displayName: 'Entry CMS Item Page',
     },
 

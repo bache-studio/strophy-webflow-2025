@@ -29,7 +29,7 @@ const mergeCMSLists = (): HTMLElement | null => {
  * List should be ordered by category and then position within category.
  */
 const orderWinnerCMSList = () => {
-  if (!isPage(['/winners/*', '/winners-2026/*'])) return;
+  if (!isPage(['/winners/*', '/edition-02-winners/*', '/winners-2026/*'])) return;
 
   const SELECTORS = {
     CMS_LIST: CMS_LIST_SELECTOR,
